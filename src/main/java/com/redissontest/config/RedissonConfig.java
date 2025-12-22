@@ -36,18 +36,24 @@ public class RedissonConfig {
         
         String address = "redis://" + redisHost + ":" + redisPort;
         logger.info("Connecting to Redis at: {}", address);
-        
-        config.useSingleServer()
-                .setAddress(address)
-                .setConnectionMinimumIdleSize(1)
-                .setConnectionPoolSize(10)
-                .setDatabase(0)
-                .setIdleConnectionTimeout(10000)
-                .setConnectTimeout(10000)
-                .setTimeout(3000)
-                .setRetryAttempts(3)
-                .setRetryInterval(1500);
 
+        String address2 = "redis://" + redisHost + ":" + redisPort;
+        logger.info("Connecting to Reader Redis at: {}", address2);
+        
+        // config.useSingleServer()
+        //         .setAddress(address)
+        //         .setConnectionMinimumIdleSize(1)
+        //         .setConnectionPoolSize(10)
+        //         .setDatabase(0)
+        //         .setIdleConnectionTimeout(10000)
+        //         .setConnectTimeout(10000)
+        //         .setTimeout(3000)
+        //         .setRetryAttempts(3)
+        //         .setRetryInterval(1500);
+                
+        config.useReplicatedServers()
+        .addNodeAddress(address, address2)
+        .setDatabase(0);
         if (redisPassword != null && !redisPassword.trim().isEmpty()) {
             config.useSingleServer().setPassword(redisPassword);
             logger.info("Redis password configured");

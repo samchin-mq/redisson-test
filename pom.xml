@@ -32,6 +32,13 @@
             <version>${redisson.version}</version>
         </dependency>
 
+        <!-- Jedis Redis Client -->
+        <dependency>
+            <groupId>redis.clients</groupId>
+            <artifactId>jedis</artifactId>
+            <version>5.1.0</version>
+        </dependency>
+
         <!-- Logging -->
         <dependency>
             <groupId>org.slf4j</groupId>
@@ -80,8 +87,28 @@
                 <groupId>org.codehaus.mojo</groupId>
                 <artifactId>exec-maven-plugin</artifactId>
                 <version>3.1.1</version>
+                <executions>
+                    <execution>
+                        <id>comparison</id>
+                        <configuration>
+                            <mainClass>com.redissontest.ComparisonApp</mainClass>
+                        </configuration>
+                    </execution>
+                    <execution>
+                        <id>redisson-test</id>
+                        <configuration>
+                            <mainClass>com.redissontest.RedissonTestApp</mainClass>
+                        </configuration>
+                    </execution>
+                    <execution>
+                        <id>time-service</id>
+                        <configuration>
+                            <mainClass>com.redissontest.TimeServiceApp</mainClass>
+                        </configuration>
+                    </execution>
+                </executions>
                 <configuration>
-                    <mainClass>com.redissontest.RedissonTestApp</mainClass>
+                    <mainClass>com.redissontest.ComparisonApp</mainClass>
                 </configuration>
             </plugin>
         </plugins>
